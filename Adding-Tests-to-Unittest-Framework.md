@@ -1,9 +1,9 @@
 This document guides you on how to add additional tests into pySBOL testing framework. This page is intended for developers only.
 
-#Caution
+### Caution
 **All modification on testing framework must be committed to develop branch of [libSBOL](https://github.com/SynBioDex/libSBOL/tree/develop) not to pySBOL2 github. pySBOL2 github is intended for distribution only.**
 
-#Directions
+### Directions
 The file to be modified is [unit_test.py](https://github.com/SynBioDex/libSBOL/blob/develop/wrapper/unit_tests.py).
 
 To add tests, find the appropriate test class (or create one) and add new functions that does the testing. For example, if you want to add new tests on ComponentDefinitions, you can add the function under `TestComponentDefinitions` class. 
@@ -13,7 +13,7 @@ Check [this page](https://docs.python.org/2/library/unittest.html#test-cases) fo
 
 That's it! It's that simple.
 
-#An Example 
+### An Example 
 ```
     def testSeqDisplayId(self):
         listseq_read = []
