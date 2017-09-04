@@ -7,4 +7,4 @@ When you release a new pySBOL build, please:
 4. Create Windows installers using scripts under [here](https://github.com/SynBioDex/pySBOL/tree/master/installer).
 5. Create a [new release](https://github.com/SynBioDex/pySBOL/releases) with installers and necessary introductions. Be sure to bump version when there is a version number change.
 6. Upload Windows installation files to [Sourceforge](https://sourceforge.net/projects/pysbol/).
-7. Update SBOL website. Be sure to bump version when there is a version number change.
+7. Update [SBOL website](http://sbolstandard.org/). Be sure to bump version when there is a version number change.
