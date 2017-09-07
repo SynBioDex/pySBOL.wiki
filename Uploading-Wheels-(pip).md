@@ -1,7 +1,7 @@
 ### Before generating and uploading wheels, read this information carefully
 **Versioning in PyPI is very strict. You need to follow a [specific guideline](https://www.python.org/dev/peps/pep-0440/) when bumping the version number.**
 
-**There is absolutely ***NO*** do-overs. Once you upload a version, that namespace is occupied forever. Therefore, we will follow post-release version scheme for minor bug fixes. When you wish to upload a new version without changes in version number, add .post<post-release version number> at the end.**
+**There is absolutely ***NO*** do-overs. Once you upload a version, that namespace is occupied forever. Therefore, we will follow post-release version scheme for minor bug fixes. When you wish to upload a new version without changes in version number, add `.post<post-release-version-number>` at the end.**
 
 ### Windows
 
@@ -19,7 +19,7 @@ Make sure to rename 'none' to 'cp27m' (or 'cp36m', etc.).
 
 To upload the wheels to PyPI, run:
 
-`twine upload <file location> -u <username> -p <password>`
+`twine upload <file-location> -u <username> -p <password>`
 
 It is also possible to configure a `.pypirc` file so that you don't have to type in your username and password every time when you upload. See [this page](https://packaging.python.org/tutorials/distributing-packages/#create-an-account) for more info.
 
