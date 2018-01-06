@@ -9,7 +9,7 @@ pySBOL supports Microsoft Windows, Apple Mac OS X, and various Linux distros. Ch
 
 [Mac OS X](https://github.com/SynBioDex/pySBOL/wiki/Uploading-Wheels-(pip)#mac-os-x)
 
-[Windows](https://github.com/SynBioDex/pySBOL/wiki/Uploading-Wheels-(pip)#linux)
+[Linux](https://github.com/SynBioDex/pySBOL/wiki/Uploading-Wheels-(pip)#linux)
 
 ### Windows
 
