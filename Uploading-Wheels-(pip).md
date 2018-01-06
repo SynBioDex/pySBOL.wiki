@@ -3,6 +3,12 @@
 
 **There is absolutely ***NO*** do-overs. Once you upload a version, that namespace is occupied forever. Therefore, we will follow post-release version scheme for minor bug fixes. When you wish to upload a new version without changes in version number, add `.post<post-release-version-number>` at the end.**
 
+pySBOL supports Microsoft Windows, Apple Mac OS X, and various Linux distros. Check each section for detailed instructions.
+
+[Windows](https://github.com/SynBioDex/pySBOL/wiki/Uploading-Wheels-(pip)#windows)
+[Mac OS X](https://github.com/SynBioDex/pySBOL/wiki/Uploading-Wheels-(pip)#mac-os-x)
+[Windows](https://github.com/SynBioDex/pySBOL/wiki/Uploading-Wheels-(pip)#linux)
+
 ### Windows
 
 To generate wheels and upload it to PyPI, you need Python, [twine](https://pypi.python.org/pypi/twine), and PyPI account with the right authentication. Make sure that the version number in [`setup.py`](https://github.com/SynBioDex/pySBOL/blob/master/setup.py) is correct. For different versions of Python, it is recommended to use [miniconda distributions](https://conda.io/miniconda.html), as linking command console with different Python executable can become messy.
@@ -23,6 +29,6 @@ To upload the wheels to PyPI, run:
 
 It is also possible to configure a `.pypirc` file so that you don't have to type in your username and password every time when you upload. See [this page](https://packaging.python.org/tutorials/distributing-packages/#create-an-account) for more info.
 
-### Max OS X
+### Mac OS X
 
 ### Linux
