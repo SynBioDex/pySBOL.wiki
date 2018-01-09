@@ -52,6 +52,7 @@ After installing Docker, run following lines in your terminal/command console. Y
 Cent OS 5 only supports up to gcc 4.8. Regular expression support was officially added since gcc 4.9. So we need to get some newer version of gcc running in order to build pySBOL. 
 
 `wget https://github.com/squeaky-pl/centos-devtools/releases/download/6.3/gcc-6.3.0-binutils-2.27-x86_64.tar.bz2 -O gcc-6.3.0.tar.bz2` 
+
 (credit to Paweł Piotr Przeradowski)
 
 `tar xvjf gcc-6.3.0.tar.bz2`
@@ -107,6 +108,7 @@ You also need to build SWIG because the version that comes with Cent OS 5 is ver
 `cd libSBOL`
 
 `cmake28 . -Bbuild_2_x64 -DCMAKE_INSTALL_PREFIX=/libSBOL/install_2_x64 -DSBOL_BUILD_PYTHON2=TRUE -DPYTHON_LIBRARY=/opt/python/cp27-cp27m/bin/python2.7 -DPYTHON_INCLUDE_DIR=/opt/python/cp27-cp27m/include/python2.7 -DSWIG_EXECUTABLE=/swig-3.0.12/swig_install/bin/swig -DCURL_LIBRARY=/curl-7.57.0/install/lib/libcurl.a -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_C_FLAGS=-fPIC` 
+
 Use different Python to generate wheels for various Python versions.
 
 `cd build_2_x64`
@@ -120,14 +122,17 @@ Use different Python to generate wheels for various Python versions.
 `cd ../install_2_x64/wrapper`
 
 `/opt/python/cp27-cp27m/bin/python2.7 -m pip install wheel` 
+
 Use different Python to generate wheels for various Python versions.
 
 `/opt/python/cp27-cp27m/bin/python2.7 setup.py bdist_wheel --python-tag=cp27`
+
 Use different Python to generate wheels for various Python versions. Make sure to change `--python-tag=<cp27|cp35|cp36>`.
 
 `cd dist`
 
 `mv ./pySBOL-2.3.0.post1-cp27-none-any.whl ./pySBOL-2.3.0.post1-cp27-cp27m-manylinux1.whl`
+
 Renaming the wheel is crucial.
 
 **Check wheel**
