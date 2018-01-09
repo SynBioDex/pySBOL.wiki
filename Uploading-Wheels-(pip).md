@@ -40,6 +40,7 @@ Because there are numerous different Linux distros out there, generating wheels 
 In order for maximum compatibility, current manylinux container is based on ancient Cent OS 5. This means we will have to do a lot of tinkering to make this work! Following the commend line below step-by-step will lead you to a functional pySBOL manylinux wheel. Before generating wheels, make sure that the version number in [`setup.py`](https://github.com/SynBioDex/pySBOL/blob/master/setup.py) is correct.
 
 **Running manylinux container**
+
 After installing Docker, run following lines in your terminal/command console. You will end up in manylinux container.
 
 `docker pull quay.io/pypa/manylinux1_x86_64`
@@ -47,6 +48,7 @@ After installing Docker, run following lines in your terminal/command console. Y
 `docker run -it quay.io/pypa/manylinux1_x86_64 bash`
 
 **Get some decent gcc running**
+
 Cent OS 5 only supports up to gcc 4.8. Regular expression support was officially added since gcc 4.9. So we need to get some newer version of gcc running in order to build pySBOL. 
 
 `wget https://github.com/squeaky-pl/centos-devtools/releases/download/6.3/gcc-6.3.0-binutils-2.27-x86_64.tar.bz2 -O gcc-6.3.0.tar.bz2` (credit to Paweł Piotr Przeradowski)
@@ -73,6 +75,7 @@ You need to rebuild CURL with PIC support.
 `make install`
 
 **Build SWIG**
+
 You also need to build SWIG because the version that comes with Cent OS 5 is very old.
 
 `wget https://downloads.sourceforge.net/swig/swig-3.0.12.tar.gz`
@@ -126,6 +129,7 @@ Use different Python to generate wheels for various Python versions. Make sure t
 Renaming the wheel is crucial.
 
 **Check wheel**
+
 Now, lets check whether our wheel is manylinux compatible. Run `auditwheel show` on the wheel that was just generated.
 
 `auditwheel show ./pySBOL-2.3.0.post1-cp27-cp27m-manylinux1.whl`
