@@ -34,3 +34,11 @@ It is also possible to configure a `.pypirc` file so that you don't have to type
 ### Mac OS X
 
 ### Linux
+
+Because there are numerous different Linux distros out there, generating wheels can be quite strenuous. Thus, we utilize [manylinux](https://github.com/pypa/manylinux) to generate a manylinux-compatible wheel that will work on most of the modern Linux distros. To generate pySBOL wheels for Linux using manylinux container, you will need [Docker](https://www.docker.com/). That means technically you don't need a Linux machine!
+
+In order for maximum compatibility, current manylinux container is based on ancient Cent OS 5. This means we will have to do a lot of tinkering to make this work! Following the commend line below step-by-step will lead you to a functional pySBOL manylinux wheel. Before generating wheels, make sure that the version number in [`setup.py`](https://github.com/SynBioDex/pySBOL/blob/master/setup.py) is correct.
+
+**Running manylinux container**
+`docker pull quay.io/pypa/manylinux1_x86_64`
+`docker run -it quay.io/pypa/manylinux1_x86_64 bash`
