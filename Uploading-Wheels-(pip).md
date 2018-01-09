@@ -51,7 +51,8 @@ After installing Docker, run following lines in your terminal/command console. Y
 
 Cent OS 5 only supports up to gcc 4.8. Regular expression support was officially added since gcc 4.9. So we need to get some newer version of gcc running in order to build pySBOL. 
 
-`wget https://github.com/squeaky-pl/centos-devtools/releases/download/6.3/gcc-6.3.0-binutils-2.27-x86_64.tar.bz2 -O gcc-6.3.0.tar.bz2` (credit to Paweł Piotr Przeradowski)
+`wget https://github.com/squeaky-pl/centos-devtools/releases/download/6.3/gcc-6.3.0-binutils-2.27-x86_64.tar.bz2 -O gcc-6.3.0.tar.bz2` 
+(credit to Paweł Piotr Przeradowski)
 
 `tar xvjf gcc-6.3.0.tar.bz2`
 
@@ -60,6 +61,7 @@ Cent OS 5 only supports up to gcc 4.8. Regular expression support was officially
 `yum install git cmake28 libxslt-devel pcre-devel`
 
 **Build CURL**
+
 You need to rebuild CURL with PIC support.
 
 `wget https://github.com/curl/curl/releases/download/curl-7_57_0/curl-7.57.0.tar.bz2 -O curl-7.57.0.tar.bz2`
