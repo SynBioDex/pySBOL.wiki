@@ -37,7 +37,7 @@ It is also possible to configure a `.pypirc` file so that you don't have to type
 
 Because there are numerous different Linux distros out there, generating wheels can be quite strenuous. Thus, we utilize [manylinux](https://github.com/pypa/manylinux) to generate a manylinux-compatible wheel that will work on most of the modern Linux distros. To generate pySBOL wheels for Linux using manylinux container, you will need [Docker](https://www.docker.com/). That means technically you don't need a Linux machine!
 
-In order for maximum compatibility, current manylinux container is based on ancient Cent OS 5. This means we will have to do a lot of tinkering to make this work! Following the commend line below step-by-step will lead you to a functional pySBOL manylinux wheel. Before generating wheels, make sure that the version number in [`setup.py`](https://github.com/SynBioDex/pySBOL/blob/master/setup.py) is correct.
+In order for maximum compatibility, current manylinux container is based on ancient CentOS 5. This means we will have to do a lot of tinkering to make this work! Following the commend line below step-by-step will lead you to a functional pySBOL manylinux wheel. Before generating wheels, make sure that the version number in [`setup.py`](https://github.com/SynBioDex/pySBOL/blob/master/setup.py) is correct.
 
 **Running manylinux container**
 
@@ -49,7 +49,7 @@ After installing Docker, run following lines in your terminal/command console. Y
 
 **Get some decent gcc running**
 
-Cent OS 5 only supports up to gcc 4.8. Regular expression support was officially added since gcc 4.9. So we need to get some newer version of gcc running in order to build pySBOL. 
+CentOS 5 only supports up to gcc 4.8. Regular expression support was officially added since gcc 4.9. So we need to get some newer version of gcc running in order to build pySBOL. 
 
 `wget https://github.com/squeaky-pl/centos-devtools/releases/download/6.3/gcc-6.3.0-binutils-2.27-x86_64.tar.bz2 -O gcc-6.3.0.tar.bz2` 
 
