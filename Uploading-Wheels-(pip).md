@@ -143,4 +143,24 @@ Now, lets check whether our wheel is manylinux compatible. Run `auditwheel show`
 
 `auditwheel show ./pySBOL-2.3.0.post1-cp27-cp27m-manylinux1_x86_64.whl`
 
+The output will look like this:
+
+```
+pySBOL-2.3.0.post1-cp27-cp27m-manylinux1_x86_64.whl is consistent with
+the following platform tag: "manylinux1_x86_64".
+
+The wheel references external versioned symbols in these system-
+provided shared libraries: libm.so.6 with versions {'GLIBC_2.2.5'},
+libc.so.6 with versions {'GLIBC_2.2.5', 'GLIBC_2.4', 'GLIBC_2.3.2',
+'GLIBC_2.3.4', 'GLIBC_2.3'}
+
+The following external shared libraries are required by the wheel:
+{
+    "libc.so.6": "/lib64/libc-2.5.so",
+    "libm.so.6": "/lib64/libm-2.5.so"
+}
+```
+
+Make sure that the wheel is consistent with the platform tag and there are no other dependencies to be eliminated. The above output indicates that the wheel is ready to be deployed. However, it is always a good idea to test the wheels first.
+
 
