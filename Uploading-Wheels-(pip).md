@@ -79,7 +79,7 @@ You need to rebuild CURL with PIC support.
 
 **Build SWIG**
 
-You also need to build SWIG because the version that comes with Cent OS 5 is very old.
+You also need to build SWIG because the version that comes with CentOS 5 is very old.
 
 `cd ..`
 
