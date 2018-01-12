@@ -133,7 +133,7 @@ Use different Python to generate wheels for various Python versions. Make sure t
 
 `cd dist`
 
-`mv ./pySBOL-2.3.0.post1-cp27-none-any.whl ./pySBOL-2.3.0.post1-cp27-cp27m-manylinux1_x86_64.whl`
+`mv ./pySBOL-2.3.0.post1-cp27-none-any.whl ./pySBOL-2.3.0.post1-cp27-none-manylinux1_x86_64.whl`
 
 Renaming the wheel is crucial.
 
@@ -141,12 +141,12 @@ Renaming the wheel is crucial.
 
 Now, lets check whether our wheel is manylinux compatible. Run `auditwheel show` on the wheel that was just generated.
 
-`auditwheel show ./pySBOL-2.3.0.post1-cp27-cp27m-manylinux1_x86_64.whl`
+`auditwheel show ./pySBOL-2.3.0.post1-cp27-none-manylinux1_x86_64.whl`
 
 The output will look like this:
 
 ```
-pySBOL-2.3.0.post1-cp27-cp27m-manylinux1_x86_64.whl is consistent with
+pySBOL-2.3.0.post1-cp27-none-manylinux1_x86_64.whl is consistent with
 the following platform tag: "manylinux1_x86_64".
 
 The wheel references external versioned symbols in these system-
