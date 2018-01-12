@@ -81,6 +81,8 @@ You need to rebuild CURL with PIC support.
 
 You also need to build SWIG because the version that comes with Cent OS 5 is very old.
 
+`cd ..`
+
 `wget https://downloads.sourceforge.net/swig/swig-3.0.12.tar.gz`
 
 `tar -xzf swig-3.0.12.tar.gz`
@@ -107,7 +109,7 @@ You also need to build SWIG because the version that comes with Cent OS 5 is ver
 
 `cd libSBOL`
 
-`cmake28 . -Bbuild_2_x64 -DCMAKE_INSTALL_PREFIX=/libSBOL/install_2_x64 -DSBOL_BUILD_PYTHON2=TRUE -DPYTHON_LIBRARY=/opt/python/cp27-cp27m/bin/python2.7 -DPYTHON_INCLUDE_DIR=/opt/python/cp27-cp27m/include/python2.7 -DSWIG_EXECUTABLE=/swig-3.0.12/swig_install/bin/swig -DCURL_LIBRARY=/curl-7.57.0/install/lib/libcurl.a -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_C_FLAGS=-fPIC` 
+`cmake28 . -Bbuild_2_x64 -DCMAKE_INSTALL_PREFIX=/libSBOL/install_2_x64 -DSBOL_BUILD_PYTHON2=TRUE -DPYTHON_LIBRARY=/opt/python/cp27-cp27m/bin/python2.7 -DPYTHON_INCLUDE_DIR=/opt/python/cp27-cp27m/include/python2.7 -DSWIG_EXECUTABLE=/swig-3.0.12/swig_install/bin/swig -DCURL_LIBRARY=/curl-7.57.0/install/lib/libcurl.a -DCURL_INCLUDE_DIR=/curl-7.57.0/install/include -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_C_FLAGS=-fPIC` 
 
 Use different Python to generate wheels for various Python versions.
 
@@ -131,7 +133,7 @@ Use different Python to generate wheels for various Python versions. Make sure t
 
 `cd dist`
 
-`mv ./pySBOL-2.3.0.post1-cp27-none-any.whl ./pySBOL-2.3.0.post1-cp27-cp27m-manylinux1.whl`
+`mv ./pySBOL-2.3.0.post1-cp27-none-any.whl ./pySBOL-2.3.0.post1-cp27-cp27m-manylinux1_x86_64.whl`
 
 Renaming the wheel is crucial.
 
@@ -139,6 +141,6 @@ Renaming the wheel is crucial.
 
 Now, lets check whether our wheel is manylinux compatible. Run `auditwheel show` on the wheel that was just generated.
 
-`auditwheel show ./pySBOL-2.3.0.post1-cp27-cp27m-manylinux1.whl`
+`auditwheel show ./pySBOL-2.3.0.post1-cp27-cp27m-manylinux1_x86_64.whl`
 
 
