@@ -163,4 +163,9 @@ The following external shared libraries are required by the wheel:
 
 Make sure that the wheel is consistent with the platform tag and there are no other dependencies to be eliminated. The above output indicates that the wheel is ready to be deployed. However, it is always a good idea to test the wheels first.
 
+Next, upload the wheel using twine:
+
+`twine upload <file-location> -u <username> -p <password>`
+
+Repeat this through all Python versions we support (for both m and mu).
 
