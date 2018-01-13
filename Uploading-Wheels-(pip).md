@@ -23,7 +23,9 @@ in command console. Above line generates a Python wheel for 64-bit Python 2.7. C
 
 `pySBOL-2.3.0.post1-cp27-none-win_amd64.whl`
 
-Make sure to rename ABI tag 'none' to 'cp27m' (or 'cp35m', 'cp36m', etc.). 
+Make sure to rename ABI tag 'none' to 'cp27m' (or 'cp35m', 'cp36m', etc.), e.g.:
+
+`pySBOL-2.3.0.post1-cp27-cp27m-win_amd64.whl`
 
 To upload the wheels to PyPI, run:
 
@@ -45,11 +47,15 @@ After installing Docker, run following lines in your terminal/command console. Y
 
 `docker pull quay.io/pypa/manylinux1_x86_64`
 
+This will take 64 bit version of container. We will only support 64-bit architecture in Linux because nobody use 32-bit Python in Linux in 2018.
+
 `docker run -it quay.io/pypa/manylinux1_x86_64 bash`
+
+Now you will be inside the container.
 
 **Get some decent gcc running**
 
-CentOS 5 only supports up to gcc 4.8. Regular expression support was officially added since gcc 4.9. So we need to get some newer version of gcc running in order to build pySBOL. 
+CentOS 5 only supports up to gcc 4.8. Regular expression support was officially added since gcc 4.9. So we need to get some newer version of gcc running in order to build pySBOL. And no worries, we statically link gcc so the dependency is not enforced in the target machines.
 
 `wget https://github.com/squeaky-pl/centos-devtools/releases/download/6.3/gcc-6.3.0-binutils-2.27-x86_64.tar.bz2 -O gcc-6.3.0.tar.bz2` 
 
@@ -59,7 +65,9 @@ CentOS 5 only supports up to gcc 4.8. Regular expression support was officially 
 
 **Installing dependencies**
 
-`yum install git cmake28 libxslt-devel pcre-devel`
+Following command will install some of the necessary dependencies.
+
+`yum install git cmake28 libxslt-devel`
 
 **Building CURL**
 
@@ -143,7 +151,7 @@ Renaming the wheel is crucial.
 
 **Checking and uploading wheel**
 
-Now, lets check whether our wheel is manylinux compatible. Run `auditwheel show` on the wheel that was just generated.
+Now, lets check whether our wheel is manylinux compatible. Run `auditwheel` on the wheel that was just generated.
 
 `auditwheel show ./pySBOL-2.3.0.post1-cp27-cp27m-manylinux1_x86_64.whl`
 
@@ -171,5 +179,5 @@ Next, upload the wheel using twine:
 
 `twine upload <file-location> -u <username> -p <password>`
 
-Repeat this through all Python versions we support (for both m and mu). Right now, we support Python 2.7, 3.5, and 3.6, so you will need to repeat the entire step six times.
+Repeat this through all Python versions we support (for both m and mu). Right now, we support Python 2.7, 3.5, and 3.6, so you will need to repeat the entire step six times. **Make sure that you are consistent with the Python version you are using.**
 
