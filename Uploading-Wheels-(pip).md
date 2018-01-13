@@ -23,7 +23,7 @@ in command console. Above line generates a Python wheel for 64-bit Python 2.7. C
 
 `pySBOL-2.3.0.post1-cp27-none-win_amd64.whl`
 
-Make sure to rename 'none' to 'cp27m' (or 'cp36m', etc.). 
+Make sure to rename ABI tag 'none' to 'cp27m' (or 'cp35m', 'cp36m', etc.). 
 
 To upload the wheels to PyPI, run:
 
@@ -57,11 +57,11 @@ CentOS 5 only supports up to gcc 4.8. Regular expression support was officially 
 
 `tar xvjf gcc-6.3.0.tar.bz2`
 
-**Install dependencies**
+**Installing dependencies**
 
 `yum install git cmake28 libxslt-devel pcre-devel`
 
-**Build CURL**
+**Building CURL**
 
 You need to rebuild CURL with PIC support.
 
@@ -77,7 +77,7 @@ You need to rebuild CURL with PIC support.
 
 `make install`
 
-**Build SWIG**
+**Building SWIG**
 
 You also need to build SWIG because the version that comes with CentOS 5 is very old.
 
@@ -95,7 +95,7 @@ You also need to build SWIG because the version that comes with CentOS 5 is very
 
 `make install`
 
-**Set gcc 6.3 as default**
+**Setting gcc 6.3 as default**
 
 `cd ..`
 
@@ -103,7 +103,7 @@ You also need to build SWIG because the version that comes with CentOS 5 is very
 
 `export CXX=/opt/devtools-6.3/bin/g++`
 
-**Build pySBOL**
+**Building pySBOL**
 
 `git clone https://github.com/SynBioDex/libSBOL.git`
 
@@ -111,7 +111,9 @@ You also need to build SWIG because the version that comes with CentOS 5 is very
 
 `cmake28 . -Bbuild_2_x64 -DCMAKE_INSTALL_PREFIX=/libSBOL/install_2_x64 -DSBOL_BUILD_PYTHON2=TRUE -DPYTHON_LIBRARY=/opt/python/cp27-cp27m/bin/python2.7 -DPYTHON_INCLUDE_DIR=/opt/python/cp27-cp27m/include/python2.7 -DSWIG_EXECUTABLE=/swig-3.0.12/swig_install/bin/swig -DCURL_LIBRARY=/curl-7.57.0/install/lib/libcurl.a -DCURL_INCLUDE_DIR=/curl-7.57.0/install/include -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_C_FLAGS=-fPIC` 
 
-Use different Python to generate wheels for various Python versions.
+Use different Python distributions to generate wheels for various Python versions. 
+
+**IMPORTANT: Under `/opt/python/`, you will find various directories dedicated to different Python distributions, e.g. `cp27-cp27m`, `cp35-cp35m`, etc. On top on that, you will also find `mu` variant of each distribution, e.g. `cp27-cp27mu`, etc. These are wide-unicode (ucs4) versions of Python. We will need to support both `m` and `mu` variants.**
 
 `cd build_2_x64`
 
@@ -119,7 +121,7 @@ Use different Python to generate wheels for various Python versions.
 
 `make install`
 
-**Build wheel**
+**Building wheel**
 
 `cd ../install_2_x64/wrapper`
 
@@ -133,20 +135,22 @@ Use different Python to generate wheels for various Python versions. Make sure t
 
 `cd dist`
 
-`mv ./pySBOL-2.3.0.post1-cp27-none-any.whl ./pySBOL-2.3.0.post1-cp27-none-manylinux1_x86_64.whl`
+`mv ./pySBOL-2.3.0.post1-cp27-none-any.whl ./pySBOL-2.3.0.post1-cp27-cp27m-manylinux1_x86_64.whl`
 
 Renaming the wheel is crucial.
 
-**Check wheel**
+**IMPORTANT: Make sure to change ABI tag `none` to `cp27mu`, etc. when building wheels for `mu` distributions.**
+
+**Checking and uploading wheel**
 
 Now, lets check whether our wheel is manylinux compatible. Run `auditwheel show` on the wheel that was just generated.
 
-`auditwheel show ./pySBOL-2.3.0.post1-cp27-none-manylinux1_x86_64.whl`
+`auditwheel show ./pySBOL-2.3.0.post1-cp27-cp27m-manylinux1_x86_64.whl`
 
 The output will look like this:
 
 ```
-pySBOL-2.3.0.post1-cp27-none-manylinux1_x86_64.whl is consistent with
+pySBOL-2.3.0.post1-cp27-cp27m-manylinux1_x86_64.whl is consistent with
 the following platform tag: "manylinux1_x86_64".
 
 The wheel references external versioned symbols in these system-
@@ -167,5 +171,5 @@ Next, upload the wheel using twine:
 
 `twine upload <file-location> -u <username> -p <password>`
 
-Repeat this through all Python versions we support (for both m and mu).
+Repeat this through all Python versions we support (for both m and mu). Right now, we support Python 2.7, 3.5, and 3.6, so you will need to repeat the entire step six times.
 
