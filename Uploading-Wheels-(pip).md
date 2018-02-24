@@ -200,5 +200,5 @@ Next, upload the wheel using twine:
 
 `twine upload <file-location> -u <username> -p <password>`
 
-Repeat this through all Python versions we support (for both m and mu). Right now, we support Python 2.7, 3.5, and 3.6, so you will need to repeat the entire step six times. **Make sure that you are consistent with the Python version you are using.**
+Repeat this through all Python versions we support (for both m and mu). Right now, we support Python 2.7 and 3.6, so you will need to repeat the entire step six times. **Make sure that you are consistent with the Python version you are using.**
 
