@@ -78,7 +78,7 @@ Now you will be inside the container.
 
 CentOS 5 only supports up to gcc 4.8. Regular expression support was officially added since gcc 4.9. So we need to get some newer version of gcc running in order to build pySBOL. And no worries, we statically link gcc so the dependency is not enforced in the target machines.
 
-`wget https://github.com/squeaky-pl/centos-devtools/releases/download/6.3/gcc-6.3.0-binutils-2.27-x86_64.tar.bz2 -O gcc-6.3.0.tar.bz2` 
+`curl --tlsv1.2 https://github.com/squeaky-pl/centos-devtools/releases/download/6.3/gcc-6.3.0-binutils-2.27-x86_64.tar.bz2 --output gcc-6.3.0.tar.bz2` 
 
 (credit to Paweł Piotr Przeradowski)
 
@@ -94,7 +94,7 @@ Following command will install some of the necessary dependencies.
 
 You need to rebuild CURL with PIC support.
 
-`wget https://github.com/curl/curl/releases/download/curl-7_57_0/curl-7.57.0.tar.bz2 -O curl-7.57.0.tar.bz2`
+`curl --tls1.2 https://github.com/curl/curl/releases/download/curl-7_57_0/curl-7.57.0.tar.bz2 --output curl-7.57.0.tar.bz2`
 
 `tar xvjf curl-7.57.0.tar.bz2`
 
@@ -112,7 +112,7 @@ You also need to build SWIG because the version that comes with CentOS 5 is very
 
 `cd ..`
 
-`wget https://downloads.sourceforge.net/swig/swig-3.0.12.tar.gz`
+`curl --tlsv1.2 https://downloads.sourceforge.net/swig/swig-3.0.12.tar.gz`
 
 `tar -xzf swig-3.0.12.tar.gz`
 
