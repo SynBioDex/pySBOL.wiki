@@ -94,7 +94,7 @@ Following command will install some of the necessary dependencies.
 
 You need to rebuild CURL with PIC support.
 
-`curl --tls1.2 -L https://github.com/curl/curl/releases/download/curl-7_57_0/curl-7.57.0.tar.bz2 > curl-7.57.0.tar.bz2`
+`curl --tlsv1.2 -L https://github.com/curl/curl/releases/download/curl-7_57_0/curl-7.57.0.tar.bz2 > curl-7.57.0.tar.bz2`
 
 `tar xvjf curl-7.57.0.tar.bz2`
 
