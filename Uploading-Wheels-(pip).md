@@ -84,6 +84,14 @@ CentOS 5 only supports up to gcc 4.8. Regular expression support was officially 
 
 `tar xvjf gcc-6.3.0.tar.bz2`
 
+**Setting gcc 6.3 as default**
+
+`export CC=/opt/devtools-6.3/bin/gcc`
+
+`export CXX=/opt/devtools-6.3/bin/g++`
+
+`export LD_LIBRARY_PATH=/opt/devtools-6.3/lib64:$LD_LIBRARY_PATH`
+
 **Installing dependencies**
 
 Following command will install some of the necessary dependencies.
@@ -124,19 +132,11 @@ You also need to build SWIG because the version that comes with CentOS 5 is very
 
 `make install`
 
-**Setting gcc 6.3 as default**
-
-`cd ..`
-
-`export CC=/opt/devtools-6.3/bin/gcc`
-
-`export CXX=/opt/devtools-6.3/bin/g++`
-
-`export LD_LIBRARY_PATH=/opt/devtools-6.3/lib64:$LD_LIBRARY_PATH`
-
 **Building CMake**
 
-CMake scripts written for version 3.0 and upwards somewhat incompatible with version 2.8 provided by CentOS5. Thus, we will have to build some new version of CMake
+CMake scripts written for version 3.0 and upwards somewhat incompatible with version 2.8 provided by CentOS5. Thus, we will have to build some new version of CMake.
+
+`cd ..`
 
 `curl --tlsv1.2 -L https://cmake.org/files/v3.10/cmake-3.10.2.tar.gz > cmake-3.10.2.tar.gz`
 
@@ -152,6 +152,8 @@ CMake scripts written for version 3.0 and upwards somewhat incompatible with ver
 
 **Building pySBOL**
 
+`cd ..`
+
 `git clone https://github.com/SynBioDex/libSBOL.git`
 
 `cd libSBOL`
@@ -160,23 +162,23 @@ Use different Python distributions to generate wheels for various Python version
 
 * Python 2.7
 
-`cmake . -Bbuild_2_x64 -DCMAKE_INSTALL_PREFIX=/libSBOL/install_2_x64 -DSBOL_BUILD_PYTHON2=TRUE -DPYTHON_LIBRARY=/opt/python/cp27-cp27m/bin/python2.7 -DPYTHON_INCLUDE_DIR=/opt/python/cp27-cp27m/include/python2.7 -DSWIG_EXECUTABLE=/swig-3.0.12/swig_install/bin/swig -DCURL_LIBRARY=/curl-7.57.0/install/lib/libcurl.a -DCURL_INCLUDE_DIR=/curl-7.57.0/install/include -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_C_FLAGS=-fPIC` 
+`cmake . -Bbuild -DCMAKE_INSTALL_PREFIX=/libSBOL/install -DSBOL_BUILD_PYTHON2=TRUE -DPYTHON_LIBRARY=/opt/python/cp27-cp27m/bin/python2.7 -DPYTHON_INCLUDE_DIR=/opt/python/cp27-cp27m/include/python2.7 -DSWIG_EXECUTABLE=/swig-3.0.12/swig_install/bin/swig -DCURL_LIBRARY=/curl-7.57.0/install/lib/libcurl.a -DCURL_INCLUDE_DIR=/curl-7.57.0/install/include -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_C_FLAGS=-fPIC` 
 
-* Python 2.7 unicode
+* Python 2.7 wide unicode
 
-`cmake . -Bbuild_2_x64 -DCMAKE_INSTALL_PREFIX=/libSBOL/install_2_x64 -DSBOL_BUILD_PYTHON2=TRUE -DPYTHON_LIBRARY=/opt/python/cp27-cp27mu/bin/python2.7 -DPYTHON_INCLUDE_DIR=/opt/python/cp27-cp27mu/include/python2.7 -DSWIG_EXECUTABLE=/swig-3.0.12/swig_install/bin/swig -DCURL_LIBRARY=/curl-7.57.0/install/lib/libcurl.a -DCURL_INCLUDE_DIR=/curl-7.57.0/install/include -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_C_FLAGS=-fPIC` 
+`cmake . -Bbuild -DCMAKE_INSTALL_PREFIX=/libSBOL/install -DSBOL_BUILD_PYTHON2=TRUE -DPYTHON_LIBRARY=/opt/python/cp27-cp27mu/bin/python2.7 -DPYTHON_INCLUDE_DIR=/opt/python/cp27-cp27mu/include/python2.7 -DSWIG_EXECUTABLE=/swig-3.0.12/swig_install/bin/swig -DCURL_LIBRARY=/curl-7.57.0/install/lib/libcurl.a -DCURL_INCLUDE_DIR=/curl-7.57.0/install/include -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_C_FLAGS=-fPIC` 
 
 * Python 3.6
 
-`cmake . -Bbuild_3_x64 -DCMAKE_INSTALL_PREFIX=/libSBOL/install_3_x64 -DSBOL_BUILD_PYTHON3=TRUE -DPYTHON_LIBRARY=/opt/python/cp36-cp36m/bin/python3.6 -DPYTHON_INCLUDE_DIR=/opt/python/cp36-cp36m/include/python3.6 -DSWIG_EXECUTABLE=/swig-3.0.12/swig_install/bin/swig -DCURL_LIBRARY=/curl-7.57.0/install/lib/libcurl.a -DCURL_INCLUDE_DIR=/curl-7.57.0/install/include -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_C_FLAGS=-fPIC` 
+`cmake . -Bbuild -DCMAKE_INSTALL_PREFIX=/libSBOL/install -DSBOL_BUILD_PYTHON3=TRUE -DPYTHON_LIBRARY=/opt/python/cp36-cp36m/bin/python3.6 -DPYTHON_INCLUDE_DIR=/opt/python/cp36-cp36m/include/python3.6 -DSWIG_EXECUTABLE=/swig-3.0.12/swig_install/bin/swig -DCURL_LIBRARY=/curl-7.57.0/install/lib/libcurl.a -DCURL_INCLUDE_DIR=/curl-7.57.0/install/include -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_C_FLAGS=-fPIC` 
 
-* Python 3.6 unicode
+* Python 3.6 wide unicode
 
-`cmake . -Bbuild_3_x64 -DCMAKE_INSTALL_PREFIX=/libSBOL/install_3_x64 -DSBOL_BUILD_PYTHON3=TRUE -DPYTHON_LIBRARY=/opt/python/cp36-cp36m/bin/python3.6 -DPYTHON_INCLUDE_DIR=/opt/python/cp36-cp36m/include/python3.6 -DSWIG_EXECUTABLE=/swig-3.0.12/swig_install/bin/swig -DCURL_LIBRARY=/curl-7.57.0/install/lib/libcurl.a -DCURL_INCLUDE_DIR=/curl-7.57.0/install/include -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_C_FLAGS=-fPIC` 
+`cmake . -Bbuild -DCMAKE_INSTALL_PREFIX=/libSBOL/install -DSBOL_BUILD_PYTHON3=TRUE -DPYTHON_LIBRARY=/opt/python/cp36-cp36mu/bin/python3.6 -DPYTHON_INCLUDE_DIR=/opt/python/cp36-cp36mu/include/python3.6 -DSWIG_EXECUTABLE=/swig-3.0.12/swig_install/bin/swig -DCURL_LIBRARY=/curl-7.57.0/install/lib/libcurl.a -DCURL_INCLUDE_DIR=/curl-7.57.0/install/include -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_C_FLAGS=-fPIC` 
 
 **IMPORTANT: Under `/opt/python/`, you will find various directories dedicated to different Python distributions, e.g. `cp27-cp27m`, `cp35-cp35m`, etc. On top on that, you will also find `mu` variant of each distribution, e.g. `cp27-cp27mu`, etc. These are wide-unicode (ucs4) versions of Python. We will need to support both `m` and `mu` variants.**
 
-`cd build_2_x64`
+`cd build`
 
 `make`
 
@@ -186,7 +188,7 @@ Use different Python distributions to generate wheels for various Python version
 
 Use different Python to generate wheels for various Python versions.
 
-`cd ../install_2_x64/wrapper`
+`cd ../install/wrapper`
 
 `/opt/python/cp27-cp27m/bin/python2.7 -m pip install wheel` 
 
