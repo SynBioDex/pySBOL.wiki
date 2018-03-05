@@ -158,6 +158,8 @@ CMake scripts written for version 3.0 and upwards somewhat incompatible with ver
 
 `cd libSBOL`
 
+`git submodule update --init --recursive`
+
 Use different Python distributions to generate wheels for various Python versions. 
 
 * Python 2.7
