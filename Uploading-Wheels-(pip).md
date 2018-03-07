@@ -174,11 +174,7 @@ Use different Python distributions to generate wheels for various Python version
 
 `cmake . -Bbuild -DCMAKE_INSTALL_PREFIX=/libSBOL/install -DSBOL_BUILD_PYTHON3=TRUE -DPYTHON_LIBRARY=/opt/python/cp36-cp36m/bin/python3.6 -DPYTHON_INCLUDE_DIR=/opt/python/cp36-cp36m/include/python3.6 -DSWIG_EXECUTABLE=/swig-3.0.12/swig_install/bin/swig -DCURL_LIBRARY=/curl-7.57.0/install/lib/libcurl.a -DCURL_INCLUDE_DIR=/curl-7.57.0/install/include -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_C_FLAGS=-fPIC` 
 
-* Python 3.6 wide unicode
-
-`cmake . -Bbuild -DCMAKE_INSTALL_PREFIX=/libSBOL/install -DSBOL_BUILD_PYTHON3=TRUE -DPYTHON_LIBRARY=/opt/python/cp36-cp36mu/bin/python3.6 -DPYTHON_INCLUDE_DIR=/opt/python/cp36-cp36mu/include/python3.6 -DSWIG_EXECUTABLE=/swig-3.0.12/swig_install/bin/swig -DCURL_LIBRARY=/curl-7.57.0/install/lib/libcurl.a -DCURL_INCLUDE_DIR=/curl-7.57.0/install/include -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_C_FLAGS=-fPIC` 
-
-**IMPORTANT: Under `/opt/python/`, you will find various directories dedicated to different Python distributions, e.g. `cp27-cp27m`, `cp35-cp35m`, etc. On top on that, you will also find `mu` variant of each distribution, e.g. `cp27-cp27mu`, etc. These are wide-unicode (ucs4) versions of Python. We will need to support both `m` and `mu` variants.**
+**IMPORTANT: Under `/opt/python/`, you will find various directories dedicated to different Python distributions, e.g. `cp27-cp27m`, `cp35-cp35m`, etc. On top on that, you will also find `mu` variant of some distribution, e.g. `cp27-cp27mu`, etc. These are wide-unicode (ucs4) versions of Python. We will need to support both `m` and `mu` variants.**
 
 `cd build`
 
@@ -236,5 +232,5 @@ Next, upload the wheel using twine:
 
 `twine upload <file-location> -u <username> -p <password>`
 
-Repeat this through all Python versions we support (for both m and mu). Right now, we support Python 2.7 and 3.6, so you will need to repeat the entire step six times. **Make sure that you are consistent with the Python version you are using.**
+Repeat this through all Python versions we support (for both m and mu). Right now, we support Python 2.7 and 3.6, so you will need to repeat the entire step few times. **Make sure that you are consistent with the Python version you are using.**
 
