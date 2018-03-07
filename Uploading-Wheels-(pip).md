@@ -132,24 +132,6 @@ You also need to build SWIG because the version that comes with CentOS 5 is very
 
 `make install`
 
-**Building CMake**
-
-CMake scripts written for version 3.0 and upwards somewhat incompatible with version 2.8 provided by CentOS5. Thus, we will have to build some new version of CMake.
-
-`cd ..`
-
-`curl --tlsv1.2 -L https://cmake.org/files/v3.10/cmake-3.10.2.tar.gz > cmake-3.10.2.tar.gz`
-
-`tar -xzf cmake-3.10.2.tar.gz`
-
-`cd cmake-3.10.2`
-
-`./bootstrap`
-
-`make`
-
-`make install`
-
 **Building pySBOL**
 
 `cd ..`
