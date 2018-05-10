@@ -135,7 +135,7 @@ You need to rebuild CURL with PIC support.
 
 **Building Raptor**
 
-`cd ..`
+`cd ../..`
 
 `curl --tlsv1.2 -L http://download.librdf.org/source/raptor2-2.0.15.tar.gz > raptor2-2.0.15.tar.gz`
 
@@ -155,7 +155,7 @@ You need to rebuild CURL with PIC support.
 
 You also need to build SWIG because the version that comes with CentOS 5 is very old.
 
-`cd ..`
+`cd ../..`
 
 `curl --tlsv1.2 -L https://downloads.sourceforge.net/swig/swig-3.0.12.tar.gz > swig-3.0.12.tar.gz`
 
