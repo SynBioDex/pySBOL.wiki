@@ -114,6 +114,43 @@ You need to rebuild CURL with PIC support.
 
 `make install`
 
+**Building jsoncpp**
+
+`cd ..`
+
+`curl --tlsv1.2 -L https://github.com/open-source-parsers/jsoncpp/archive/1.8.3.tar.gz > jsoncpp-1.8.3.tar.gz`
+
+`tar -xzf jsoncpp-1.8.3.tar.gz`
+
+`cd jsoncpp-1.8.3`
+
+`cmake28 . -Bbuild -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_C_FLAGS=-fPIC`
+
+`cd build`
+
+`sudo make`
+
+`sudo make install`
+
+
+**Building Raptor**
+
+`cd ..`
+
+`curl --tlsv1.2 -L http://download.librdf.org/source/raptor2-2.0.15.tar.gz > raptor2-2.0.15.tar.gz`
+
+`tar -xzf raptor2-2.0.15.tar.gz`
+
+`cd raptor2-2.0.15.tar.gz`
+
+`cmake28 . -Bbuild_x64 -DCMAKE_C_FLAGS=-fPIC`
+
+`cd build_x64`
+
+`sudo make`
+
+`sudo make install`
+
 **Building SWIG**
 
 You also need to build SWIG because the version that comes with CentOS 5 is very old.
