@@ -96,7 +96,7 @@ CentOS 5 only supports up to gcc 4.8. Regular expression support was officially 
 
 Following command will install some of the necessary dependencies.
 
-`yum install git libxslt-devel`
+`yum install git libxslt-devel pcre-devel`
 
 **Building CURL**
 
