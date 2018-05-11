@@ -181,7 +181,7 @@ Use different Python distributions to generate wheels for various Python version
 
 * Python 2.7
 
-`cmake . -Bbuild_27m -DCMAKE_INSTALL_PREFIX=/libSBOL/install_27m -DSBOL_BUILD_SHARED=FALSE -DSBOL_BUILD_PYTHON2=TRUE -DPYTHON_LIBRARY=/opt/python/cp27-cp27m/bin/python2.7 -DPYTHON_INCLUDE_DIR=/opt/python/cp27-cp27m/include/python2.7 -DSWIG_EXECUTABLE=/swig-3.0.12/swig_install/bin/swig -DCURL_LIBRARY=/curl-7.57.0/install/lib/libcurl.a -DCURL_INCLUDE_DIR=/curl-7.57.0/install/include -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_C_FLAGS=-fPIC` 
+`cmake . -Bbuild_27m -DCMAKE_INSTALL_PREFIX=/libSBOL/install_27m -DSBOL_BUILD_SHARED=FALSE -DSBOL_BUILD_PYTHON2=TRUE -DPYTHON_LIBRARY=/opt/python/cp27-cp27m/bin/python2.7 -DPYTHON_INCLUDE_DIR=/opt/python/cp27-cp27m/include/python2.7 -DSWIG_EXECUTABLE=/swig-3.0.12/swig_install/bin/swig -DCURL_LIBRARY=/curl-7.57.0/install/lib/libcurl.a -DCURL_INCLUDE_DIR=/curl-7.57.0/install/include -DRAPTOR_LIBRARY=/raptor2-2.0.15/install/lib/libraptor2.a -DRAPTOR_INCLUDE=/ratpro2-2.0.15/install/include -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_C_FLAGS=-fPIC` 
 
 * Python 2.7 wide unicode
 
