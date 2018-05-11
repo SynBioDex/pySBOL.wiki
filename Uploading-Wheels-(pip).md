@@ -74,24 +74,6 @@ This will take 64 bit version of container. We will only support 64-bit architec
 
 Now you will be inside the container.
 
-**Get some decent gcc running**
-
-CentOS 5 only supports up to gcc 4.8. Regular expression support was officially added since gcc 4.9. So we need to get some newer version of gcc running in order to build pySBOL. And no worries, we statically link gcc so the dependency is not enforced in the target machines.
-
-`curl --tlsv1.2 -L https://github.com/squeaky-pl/centos-devtools/releases/download/6.3/gcc-6.3.0-binutils-2.27-x86_64.tar.bz2 > gcc-6.3.0.tar.bz2` 
-
-(credit to Paweł Piotr Przeradowski)
-
-`tar xvjf gcc-6.3.0.tar.bz2`
-
-**Setting gcc 6.3 as default**
-
-`export CC=/opt/devtools-6.3/bin/gcc`
-
-`export CXX=/opt/devtools-6.3/bin/g++`
-
-`export LD_LIBRARY_PATH=/opt/devtools-6.3/lib64:$LD_LIBRARY_PATH`
-
 **Installing dependencies**
 
 Following command will install some of the necessary dependencies.
@@ -193,6 +175,8 @@ Use different Python distributions to generate wheels for various Python version
 
 **IMPORTANT: Under `/opt/python/`, you will find various directories dedicated to different Python distributions, e.g. `cp27-cp27m`, `cp36-cp36m`, etc. On top on that, you will also find `mu` variant of some distribution, e.g. `cp27-cp27mu`, etc. These are wide-unicode (ucs4) versions of Python. We will need to support both `m` and `mu` variants.**
 
+Now, run `make` under each build folder.
+
 `cd build_27m`
 
 `make`
@@ -205,13 +189,11 @@ Use different Python to generate wheels for various Python versions.
 
 `cd ../install_27m/wrapper`
 
-`/opt/python/cp27-cp27m/bin/python2.7 -m pip install wheel` 
-
 Get `setup.py` script from [pySBOL repository](https://github.com/SynBioDex/pySBOL).
 
 `/opt/python/cp27-cp27m/bin/python2.7 setup.py bdist_wheel --python-tag=cp27`
 
-Use different Python to generate wheels for various Python versions. Make sure to change `--python-tag=<cp27|cp35|cp36>`.
+Use different Python to generate wheels for various Python versions. Make sure to change `--python-tag=<cp27|cp36>`.
 
 `cd dist`
 
@@ -258,7 +240,7 @@ following shared library dependencies will need to be eliminated:
 libxml2.so.2, libxslt.so.1, libz.so.1
 ```
 
-Let's remove the last dependencies by using
+Let's remove the last set of dependencies by using
 
 `auditwheel repair ./pySBOL-2.3.0.post1-cp27-cp27m-manylinux1_x86_64.whl`
 
