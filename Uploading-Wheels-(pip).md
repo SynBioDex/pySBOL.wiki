@@ -143,9 +143,7 @@ You need to rebuild CURL with PIC support.
 
 `cd raptor2-2.0.15`
 
-`cmake . -Bbuild_x64 -DCMAKE_C_FLAGS=-fPIC -DCURL_LIBRARY=/curl-7.57.0/install/lib/libcurl.a -DCURL_INCLUDE_DIR=/curl-7.57.0/install/include`
-
-`cd build_x64`
+`./configure --prefix=/raptor2-2.0.15/install --with-pic`
 
 `make`
 
