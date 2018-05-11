@@ -124,7 +124,7 @@ You need to rebuild CURL with PIC support.
 
 `cd jsoncpp-1.7.7`
 
-`cmake . -Bbuild -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_C_FLAGS=-fPIC`
+`cmake28 . -Bbuild -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_C_FLAGS=-fPIC`
 
 `cd build`
 
