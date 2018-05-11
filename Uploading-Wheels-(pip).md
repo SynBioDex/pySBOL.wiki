@@ -269,9 +269,9 @@ The following external shared libraries are required by the wheel:
 
 **Make sure that the wheel is consistent with the platform tag and there are no other dependencies to be eliminated.** The above output indicates that the wheel is ready to be deployed. However, it is always a good idea to test the wheels first.
 
-Next, upload the wheel using twine:
+Next, upload the wheel using `twine`. You will have to install `twine` first, through `pip` under a Python distribution, e.g. `/opt/python/cp27-cp27m/bin/pip`. After running `/opt/python/cp27-cp27m/bin/pip install twine`, you can do something like:
 
-`twine upload <file-location> -u <username> -p <password>`
+`/opt/python/cp27-cp27m/bin/twine upload <file-location> -u <username> -p <password>`
 
 Repeat this through all Python versions we support (for both m and mu). Right now, we support Python 2.7 and 3.6, so you will need to repeat the steps from building Python libraries few times. **Make sure that you are consistent with the Python version you are using.**
 
