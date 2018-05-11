@@ -207,13 +207,15 @@ Use different Python to generate wheels for various Python versions.
 
 `/opt/python/cp27-cp27m/bin/python2.7 -m pip install wheel` 
 
+Get `setup.py` script from [pySBOL repository](https://github.com/SynBioDex/pySBOL).
+
 `/opt/python/cp27-cp27m/bin/python2.7 setup.py bdist_wheel --python-tag=cp27`
 
 Use different Python to generate wheels for various Python versions. Make sure to change `--python-tag=<cp27|cp35|cp36>`.
 
 `cd dist`
 
-`mv ./pySBOL-2.3.0.post1-cp27-none-any.whl ./pySBOL-2.3.0.post1-cp27-cp27m-manylinux1_x86_64.whl`
+`mv ./pySBOL-2.3.0.post11-cp27-none-any.whl ./pySBOL-2.3.0.post11-cp27-cp27m-manylinux1_x86_64.whl`
 
 Renaming the wheel is crucial.
 
@@ -228,22 +230,62 @@ Now, lets check whether our wheel is manylinux compatible. Run `auditwheel` on t
 The output will look like this:
 
 ```
-pySBOL-2.3.0.post1-cp27-cp27m-manylinux1_x86_64.whl is consistent with
-the following platform tag: "manylinux1_x86_64".
+pySBOL-2.3.0.post11-cp27-cp27m-manylinux1_x86_64.whl is consistent
+with the following platform tag: "linux_x86_64".
 
 The wheel references external versioned symbols in these system-
-provided shared libraries: libm.so.6 with versions {'GLIBC_2.2.5'},
-libc.so.6 with versions {'GLIBC_2.2.5', 'GLIBC_2.4', 'GLIBC_2.3.2',
-'GLIBC_2.3.4', 'GLIBC_2.3'}
+provided shared libraries: libgcc_s.so.1 with versions {'GCC_3.0'},
+libm.so.6 with versions {'GLIBC_2.2.5'}, libc.so.6 with versions
+{'GLIBC_2.3', 'GLIBC_2.2.5', 'GLIBC_2.4', 'GLIBC_2.3.4',
+'GLIBC_2.3.2'}, libstdc++.so.6 with versions {'GLIBCXX_3.4',
+'CXXABI_1.3.1', 'GLIBCXX_3.4.5', 'CXXABI_1.3'}
 
 The following external shared libraries are required by the wheel:
 {
     "libc.so.6": "/lib64/libc-2.5.so",
-    "libm.so.6": "/lib64/libm-2.5.so"
+    "libdl.so.2": "/lib64/libdl-2.5.so",
+    "libgcc_s.so.1": "/lib64/libgcc_s-4.1.2-20080825.so.1",
+    "libm.so.6": "/lib64/libm-2.5.so",
+    "libstdc++.so.6": "/usr/lib64/libstdc++.so.6.0.8",
+    "libxml2.so.2": "/usr/lib64/libxml2.so.2.6.26",
+    "libxslt.so.1": "/usr/lib64/libxslt.so.1.1.17",
+    "libz.so.1": "/lib64/libz.so.1.2.3"
+}
+
+In order to achieve the tag platform tag "manylinux1_x86_64" the
+following shared library dependencies will need to be eliminated:
+
+libxml2.so.2, libxslt.so.1, libz.so.1
+```
+
+Let's remove the last dependencies by using
+
+`auditwheel repair ./pySBOL-2.3.0.post1-cp27-cp27m-manylinux1_x86_64.whl`
+
+There might be an error, but a new wheel will be generated under `wheelhouse` folder regardless. Checking this wheel by using `auditwheel show`, you will see:
+
+```
+pySBOL-2.3.0.post11-cp27-cp27m-manylinux1_x86_64.whl is consistent
+with the following platform tag: "manylinux1_x86_64".
+
+The wheel references external versioned symbols in these system-
+provided shared libraries: libgcc_s.so.1 with versions {'GCC_3.0'},
+libm.so.6 with versions {'GLIBC_2.2.5'}, libc.so.6 with versions
+{'GLIBC_2.3.4', 'GLIBC_2.2.5', 'GLIBC_2.4', 'GLIBC_2.3.2',
+'GLIBC_2.3'}, libstdc++.so.6 with versions {'CXXABI_1.3.1',
+'GLIBCXX_3.4', 'GLIBCXX_3.4.5', 'CXXABI_1.3'}
+
+The following external shared libraries are required by the wheel:
+{
+    "libc.so.6": "/lib64/libc-2.5.so",
+    "libdl.so.2": "/lib64/libdl-2.5.so",
+    "libgcc_s.so.1": "/lib64/libgcc_s-4.1.2-20080825.so.1",
+    "libm.so.6": "/lib64/libm-2.5.so",
+    "libstdc++.so.6": "/usr/lib64/libstdc++.so.6.0.8"
 }
 ```
 
-Make sure that the wheel is consistent with the platform tag and there are no other dependencies to be eliminated. The above output indicates that the wheel is ready to be deployed. However, it is always a good idea to test the wheels first.
+**Make sure that the wheel is consistent with the platform tag and there are no other dependencies to be eliminated.** The above output indicates that the wheel is ready to be deployed. However, it is always a good idea to test the wheels first.
 
 Next, upload the wheel using twine:
 
