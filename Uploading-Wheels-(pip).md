@@ -143,7 +143,7 @@ You need to rebuild CURL with PIC support.
 
 `cd raptor2-2.0.15`
 
-`./configure --prefix=/raptor2-2.0.15/install --with-pic`
+`./configure --prefix=/raptor2-2.0.15/install --with-curl-config=/curl-7.57.0/curl-config --with-pic`
 
 `make`
 
