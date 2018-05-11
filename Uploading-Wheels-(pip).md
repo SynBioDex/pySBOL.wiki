@@ -118,11 +118,11 @@ You need to rebuild CURL with PIC support.
 
 `cd ..`
 
-`curl --tlsv1.2 -L https://github.com/open-source-parsers/jsoncpp/archive/1.8.3.tar.gz > jsoncpp-1.8.3.tar.gz`
+`curl --tlsv1.2 -L https://github.com/open-source-parsers/jsoncpp/archive/1.7.7.tar.gz > jsoncpp-1.7.7.tar.gz`
 
-`tar -xzf jsoncpp-1.8.3.tar.gz`
+`tar -xzf jsoncpp-1.7.7.tar.gz`
 
-`cd jsoncpp-1.8.3`
+`cd jsoncpp-1.7.7`
 
 `cmake . -Bbuild -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_C_FLAGS=-fPIC`
 
