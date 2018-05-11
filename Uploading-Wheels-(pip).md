@@ -96,7 +96,7 @@ CentOS 5 only supports up to gcc 4.8. Regular expression support was officially 
 
 Following command will install some of the necessary dependencies.
 
-`yum install git cmake28 libxslt-devel pcre-devel`
+`yum install git cmake28 libxslt-devel`
 
 **Building CURL**
 
@@ -114,7 +114,7 @@ You need to rebuild CURL with PIC support.
 
 `make install`
 
-**Building jsoncpp**
+**Building jsonCpp**
 
 `cd ..`
 
@@ -143,7 +143,7 @@ You need to rebuild CURL with PIC support.
 
 `cd raptor2-2.0.15.tar.gz`
 
-`cmake28 . -Bbuild_x64 -DCMAKE_C_FLAGS=-fPIC`
+`cmake28 . -Bbuild_x64 -DCMAKE_C_FLAGS=-fPIC -DCURL_LIBRARY=/curl-7.57.0/install/lib/libcurl.a -DCURL_INCLUDE_DIR=/curl-7.57.0/install/include`
 
 `cd build_x64`
 
