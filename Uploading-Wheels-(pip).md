@@ -13,6 +13,25 @@ pySBOL supports Microsoft Windows, Apple Mac OS X, and various Linux distros. Ch
 
 ### Windows
 
+Example building 32-bit Python 3.6 library on Windows with VS2017:
+```
+cmake -DSBOL_BUILD_PYTHON3=TRUE -G"Visual Studio 15 2017" -DSWIG_EXECUTABLE="/swigwin-3.0.12/swig.exe" -DPYTHON_LIBRARY="C:\Program Files (x86)\Python36-32\libs\python36.lib" -DSBOL_BUILD_SHARED=FALSE
+```
+Common mistakes are specifying a dynamically linked library (libpython.a) when static build (python36.lib) should be specified.  Also make sure the build config is set to Release not Debug in Visual Studio's toolbar.
+
+Example building 64-bit Python 3.6 library on Windows with VS2017.  Note this requires specifying the 64-bit CMake generator and the SBOL_BUILD_64 tag:
+```
+cmake -DSBOL_BUILD_PYTHON3=TRUE -G"Visual Studio 15 2017 Win64" -DSWIG_EXECUTABLE="/swigwin-3.0.12/swig.exe" -DPYTHON_LIBRARY="C:\Program Files\Python36\libs\python36.lib" -DSBOL_BUILD_64=TRUE -DSBOL_BUILD_SHARED=FALSE
+```
+The 32-bit Python 2.7 library:
+```
+cmake -DSBOL_BUILD_PYTHON2=TRUE -G"Visual Studio 15 2017" -DSWIG_EXECUTABLE="/swigwin-3.0.12/swig.exe" -DPYTHON_LIBRARY="C:\Python27\libs\python27.lib"  -DSBOL_BUILD_SHARED=FALSE
+```
+The 64-bit Python 2.7 library:
+```
+PS C:\Users\Bryan Bartley\Dev\libSBOL> cmake -DSBOL_BUILD_PYTHON2=TRUE -G"Visual Studio 15 2017 Win64" -DSWIG_EXECUTABLE="/swigwin-3.0.12/swig.exe" -DPYTHON_LIBRARY="C:\Python27amd64\libs\python27.lib"  -DSBOL_BUILD_SHARED=FALSE -DSBOL_BUILD_64=TRUE
+```
+
 To generate wheels and upload it to PyPI, you need Python, [twine](https://pypi.python.org/pypi/twine), and PyPI account with the right authentication. Make sure that the version number in [`setup.py`](https://github.com/SynBioDex/pySBOL/blob/master/setup.py) is correct. For different versions of Python, it is recommended to use [miniconda distributions](https://conda.io/miniconda.html), as linking the command console with different Python executables can become messy.
 
 To build a Python wheel run:
